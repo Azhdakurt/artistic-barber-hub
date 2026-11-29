@@ -147,3 +147,11 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 DEFAULT_FROM_EMAIL = 'Artistic Barber Hub <noreply@artisticbarberhub.example>'
 # Email verification token expiry: 24 hours
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 24
+
+# Database-backed cache for verification email rate limiting
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+        'LOCATION': 'django_cache',
+    }
+}

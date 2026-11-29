@@ -59,6 +59,14 @@
                 <a href="{% url 'accounts:register' %}">
                     Create an Account
                 </a>
+
+<p>
+    Haven't verified your email yet?
+    <a href="{% url 'accounts:resend_verification' %}">
+        Resend Verification Email
+    </a>
+</p>
+
             </p>
             {% if user.is_authenticated %}
     <form method="POST" action="{% url 'accounts:logout' %}">

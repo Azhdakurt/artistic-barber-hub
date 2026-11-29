@@ -35,4 +35,11 @@ urlpatterns = [
         views.verify_email,
         name='verify_email',
     ),
+
+    path(
+        'resend-verification/',
+        views.resend_verification_email,
+        name='resend_verification',
+    ),
+
 ]
