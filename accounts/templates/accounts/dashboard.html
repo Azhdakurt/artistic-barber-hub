@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | Artistic Barber Hub</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Welcome to Artistic Barber Hub</h1>
+
+            <p>
+                Hello, {{ user.first_name }}!
+            </p>
+
+            <p>
+                You are successfully logged in to your account.
+            </p>
+
+            <h2>My Account</h2>
+
+            <p>
+                <strong>Email:</strong> {{ user.email }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong> {{ user.phone_number }}
+            </p>
+
+            <h2>My Appointments</h2>
+
+            <p>
+                Your upcoming appointments will appear here.
+            </p>
+
+            <form method="POST" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button type="submit">Log Out</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

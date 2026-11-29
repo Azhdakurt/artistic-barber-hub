@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | Artistic Barber Hub</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Welcome Back</h1>
+            <p>Log in to manage your appointments.</p>
+            {% if messages %}
+    {% for message in messages %}
+        <div role="status">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+            {% if form.non_field_errors %}
+                <div role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div>
+                    <label for="{{ form.username.id_for_label }}">
+                        Email Address
+                    </label>
+                    {{ form.username }}
+
+                    {% for error in form.username.errors %}
+                        <p role="alert">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div>
+                    <label for="{{ form.password.id_for_label }}">
+                        Password
+                    </label>
+                    {{ form.password }}
+
+                    {% for error in form.password.errors %}
+                        <p role="alert">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <button type="submit">Log In</button>
+            </form>
+
+            <p>
+                Don't have an account?
+                <a href="{% url 'accounts:register' %}">
+                    Create an Account
+                </a>
+            </p>
+            {% if user.is_authenticated %}
+    <form method="POST" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log Out</button>
+    </form>
+{% endif %}
+        </section>
+    </main>
+</body>
+</html>
