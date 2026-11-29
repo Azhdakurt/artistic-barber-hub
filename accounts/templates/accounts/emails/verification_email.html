@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Your Email | Artistic Barber Hub</title>
+</head>
+<body>
+    <main>
+        <h1>Welcome to Artistic Barber Hub!</h1>
+
+        <p>Hi {{ user.first_name }},</p>
+
+        <p>
+            Thank you for creating an account with Artistic Barber Hub.
+        </p>
+
+        <p>
+            Please verify your email address by clicking the link below:
+        </p>
+
+        <p>
+            <a href="{{ verification_url }}">
+                Verify My Email Address
+            </a>
+        </p>
+
+        <p>
+            If the link does not work, copy and paste this URL
+            into your browser:
+        </p>
+
+        <p>{{ verification_url }}</p>
+
+        <p>
+            This verification link is valid for a limited time.
+        </p>
+
+        <p>
+            If you did not create this account,
+            you can safely ignore this email.
+        </p>
+
+        <p>
+            Kind regards,
+            <strong>Artistic Barber Hub Team</strong>
+        </p>
+    </main>
+</body>
+</html>

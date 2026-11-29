@@ -142,3 +142,8 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'accounts.User'
 LOGIN_REDIRECT_URL = 'accounts:dashboard'
+# Email configuration for local development
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = 'Artistic Barber Hub <noreply@artisticbarberhub.example>'
+# Email verification token expiry: 24 hours
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24

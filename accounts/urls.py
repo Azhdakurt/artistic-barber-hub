@@ -1,7 +1,9 @@
+
 from django.contrib.auth import views as auth_views
 from django.urls import path
 
 from . import views
+from .auth_views import CustomerLoginView
 
 app_name = 'accounts'
 
@@ -13,10 +15,7 @@ urlpatterns = [
     ),
     path(
         'login/',
-        auth_views.LoginView.as_view(
-            template_name='accounts/login.html',
-            redirect_authenticated_user=True,
-        ),
+        CustomerLoginView.as_view(),
         name='login',
     ),
     path(
@@ -30,5 +29,10 @@ urlpatterns = [
         'dashboard/',
         views.customer_dashboard,
         name='dashboard',
+    ),
+    path(
+        'verify-email/<uidb64>/<token>/',
+        views.verify_email,
+        name='verify_email',
     ),
 ]
